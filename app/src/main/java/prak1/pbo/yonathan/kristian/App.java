@@ -4,11 +4,101 @@
 package prak1.pbo.yonathan.kristian;
 
 public class App {
-    public String getGreeting() {
-        return "Hello World!";
-    }
+    
+        
+    
 
     public static void main(String[] args) {
-        System.out.println(new App().getGreeting());
+        menu espresso = new menu("Espresso", 20000, "Beverage");
+        menu croissant = new menu("Croissant", 25000, "Food");
+        menu matcha = new menu("Matcha", 22000, "Beverage");
+        menu sandwich = new menu("Sandwich", 30000, "Food");
+
+        System.out.println("=== CAFE MENU ===");
+        System.out.println();
+
+        espresso.showmenu();
+        croissant.showmenu();
+        matcha.showmenu();
+        sandwich.showmenu();
+
+        System.out.println("=== AFTER UPDATE ===");
+        System.out.println();
+
+        System.out.println("Espresso");
+        System.out.println("Original Price : Rp" + (int) espresso.price);
+        System.out.println("Discounta 10%   : Rp" + (int) espresso.discount(10));
+        System.out.println();
+
+        croissant.changePrice(28000);
+
+        System.out.println("Croissant");
+        System.out.println("New Price : Rp" + (int) croissant.price);
+        System.out.println();
+
+        System.out.println("Total Menu : " + menu.totalmenu);
+        System.out.println();
+
+        order order = new order("001", "Key", "24-08-2026", 2, espresso);
+
+        order.showOrder();
+    }
+}
+    
+
+
+class menu {
+     String name;
+     double price;
+     String category;
+     static int totalmenu=0;
+
+ public menu(String name,double price,String category){
+    this.name=name;
+    this.price=price;
+    this.category=category;
+    totalmenu++;
+   } 
+   
+   void showmenu(){
+    System.out.println("name; +name");
+    System.out.println("price; +price");
+    System.out.println("category; +category");  
+   }
+    double discount(double percentage) {
+        return price - (price * percentage / 100);
+    }
+
+    void changePrice(double newPrice) {
+        price = newPrice;
+    }
+}
+
+ class order {
+    String orderid;
+    String customername;
+    String orderdate;
+    int quantity;
+    menu menu;
+
+   public order(String orderid, String customername, String orderdate, int quantity, menu menu) {
+        this.orderid = orderid;
+        this.customername = customername;
+        this.orderdate = orderdate;
+        this.quantity = quantity;
+        this.menu = menu;
+    }
+
+    double calculateTotal() {
+        return menu.price * quantity;
+    }
+
+    void showOrder() {
+        System.out.println("=== ORDER ===");
+        System.out.println("Order ID  : " + orderid);
+        System.out.println("Customer  : " + customername);
+        System.out.println("Menu      : " + menu.name);
+        System.out.println("Quantity  : " + quantity);
+        System.out.println("Total     : Rp" + (int) calculateTotal());
     }
 }
